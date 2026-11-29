@@ -9,7 +9,7 @@
 :root{
   --bg:#eef6ff; --bg2:#e3effc; --card:#fff;
   --line:rgba(20,60,120,.10); --txt:#0b1f3a; --muted:#5b7391;
-  --accent:#2b7fff; --accent2:#8cc2ff; --accent-dark:#1c5fcc; --radius:16px;
+  --accent:#2b7fff; --accent2:#8cc2ff; --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -20,9 +20,10 @@ body{
 }
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
 
-/* ===== Верхняя панель ===== */
+/* Верхняя панель */
 .topbar{
   position:sticky;top:0;z-index:50;
   background:rgba(238,246,255,.9);
@@ -38,7 +39,7 @@ img{max-width:100%;display:block}
 }
 .back:hover{background:rgba(43,127,255,.2)}
 
-/* ===== Заголовок страницы ===== */
+/* Заголовок */
 .page-head{padding:clamp(40px,7vw,70px) 0 1.5rem;text-align:center}
 .eyebrow{
   display:inline-flex;align-items:center;gap:.5rem;
@@ -57,80 +58,94 @@ h1{
 h1 em{font-style:normal;color:var(--accent)}
 .lead{color:var(--muted);max-width:60ch;margin:0 auto}
 
-/* ===== Сетка документов ===== */
-.docs{
+/* Сетка карточек-альбомов */
+.albums{
   display:grid;
   gap:1.2rem;
-  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
-  padding:2.5rem 0 4rem;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  padding:2rem 0 4rem;
 }
 
-/* Карточка документа */
-.doc{
-  background:linear-gradient(170deg,var(--card),var(--bg2));
+/* Карточка-альбом */
+.album{
+  background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--radius);
   overflow:hidden;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
-  will-change:transform;
-  display:flex;
-  flex-direction:column;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
 }
-.doc:hover{
-  transform:translateY(-4px);
+.album:hover{
+  transform:translateY(-3px);
   border-color:rgba(43,127,255,.4);
-  box-shadow:0 20px 40px -24px rgba(43,127,255,.35);
+  box-shadow:0 16px 32px -20px rgba(43,127,255,.35);
 }
 
-/* Картинка */
-.doc-img{
-  display:block;
-  aspect-ratio:4/3;
+/* Сетка 2×2 внутри карточки */
+.album-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--bg2);
+}
+
+/* Каждое фото внутри */
+.album-photo{
+  position:relative;
+  aspect-ratio:1;
   overflow:hidden;
   background:#dbeafe;
-  position:relative;
+  cursor:zoom-in;
+  display:block;
+  padding:0;
+  width:100%;
 }
-.doc-img img{
+.album-photo img{
   width:100%;height:100%;
   object-fit:cover;
-  transition:transform .5s ease;
+  transition:transform .4s ease;
 }
-.doc:hover .doc-img img{transform:scale(1.06)}
+.album-photo:hover img{transform:scale(1.08)}
+.album-photo::after{
+  content:"";
+  position:absolute;inset:0;
+  background:rgba(43,127,255,0);
+  transition:background .2s;
+}
+.album-photo:hover::after{background:rgba(43,127,255,.12)}
 
-/* Текст */
-.doc-body{
-  padding:1.1rem 1.15rem 1.3rem;
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  gap:.4rem;
-}
-.doc-body h3{
-  font-size:1rem;
-  font-weight:700;
-  letter-spacing:-.01em;
-  line-height:1.3;
+/* Подпись под альбомом */
+.album-cap{
+  padding:.85rem 1rem 1rem;
+  font-size:.9rem;
+  line-height:1.45;
   color:var(--txt);
-}
-.doc-body p{
-  font-size:.86rem;
-  color:var(--muted);
-  line-height:1.55;
+  font-weight:600;
+  letter-spacing:-.005em;
+  border-top:1px solid var(--line);
 }
 
-/* Плашка "Открыть на Pinterest" */
-.doc-open{
-  display:inline-flex;
-  align-items:center;
-  gap:.35rem;
-  margin-top:auto;
-  padding-top:.6rem;
-  font-size:.78rem;
-  font-weight:700;
-  color:var(--accent);
-  transition:gap .2s;
+/* Лайтбокс */
+.lb{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:rgba(8,15,30,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  place-items:center;padding:1.5rem;
 }
-.doc:hover .doc-open{gap:.6rem}
+.lb.open{display:grid;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb img{
+  max-width:100%;max-height:85vh;
+  border-radius:12px;
+  box-shadow:0 20px 60px -20px rgba(0,0,0,.7);
+}
+.lb-close{
+  position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.15);color:#fff;
+  display:grid;place-items:center;font-size:1.6rem;line-height:1;
+  transition:background .2s,transform .2s;
+}
+.lb-close:hover{background:rgba(255,255,255,.3);transform:rotate(90deg)}
 
 /* Подвал */
 footer{
@@ -141,11 +156,14 @@ footer{
 
 /* Мобильная оптимизация */
 @media(max-width:520px){
-  .docs{
+  .albums{
     grid-template-columns:1fr;
     gap:1rem;
   }
-  .doc-img{aspect-ratio:16/10}
+  .album-cap{
+    font-size:.85rem;
+    padding:.75rem .85rem .85rem;
+  }
 }
 </style>
 </head>
@@ -164,113 +182,141 @@ footer{
 </header>
 
 <main class="wrap">
-  <div class="docs">
+  <div class="albums">
 
     <!-- ============================================================ -->
-    <!-- ШАБЛОН КАРТОЧКИ. Копируй весь блок <article>...</article>     -->
-    <!-- и меняй три вещи:                                             -->
-    <!--   1. ссылка на картинку (в двух местах: src и href)          -->
-    <!--   2. заголовок <h3>                                          -->
-    <!--   3. описание <p>                                            -->
+    <!-- ШАБЛОН АЛЬБОМА (4 фото + подпись).                           -->
+    <!-- Копируй весь <div class="album">...</div> и меняй:            -->
+    <!--   1. четыре src="" — ссылки на фото с Pinterest              -->
+    <!--   2. один alt="" — общий для доступности (можно один на всё) -->
+    <!--   3. подпись в .album-cap — текст под фото                   -->
     <!-- ============================================================ -->
 
-    <article class="doc">
-      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
-        <img
-          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
-          alt="Архивный документ 1991 года"
-          loading="lazy">
-      </a>
-      <div class="doc-body">
-        <h3>Приказ об открытии школы</h3>
-        <p>Первый документ в истории лицея — официальный приказ об открытии школы в 1991 году.</p>
-        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+    <div class="album">
+      <div class="album-grid">
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Поход, март 1992" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Поход, март 1992" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Поход, март 1992" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Поход, март 1992" loading="lazy">
+        </button>
       </div>
-    </article>
+      <div class="album-cap">Поход, март 1992 — Зубья</div>
+    </div>
 
-    <!-- ↓↓↓ Копируй этот блок для каждой новой фотографии ↓↓↓ -->
+    <!-- ↓↓↓ Копируй блок выше для нового альбома ↓↓↓ -->
 
-    <article class="doc">
-      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
-        <img
-          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
-          alt="Классный журнал"
-          loading="lazy">
-      </a>
-      <div class="doc-body">
-        <h3>Классный журнал 1995 года</h3>
-        <p>Оценки, замечания и подписи учителей — живая картина школьной жизни 90-х.</p>
-        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+    <div class="album">
+      <div class="album-grid">
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Классный журнал" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Классный журнал" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Классный журнал" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Классный журнал" loading="lazy">
+        </button>
       </div>
-    </article>
+      <div class="album-cap">Классный журнал, 1995</div>
+    </div>
 
-    <article class="doc">
-      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
-        <img
-          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
-          alt="Тетрадь ученика"
-          loading="lazy">
-      </a>
-      <div class="doc-body">
-        <h3>Тетрадь ученика</h3>
-        <p>Аккуратный почерк, чернильные пятна и задачи по математике — прямо из 1993 года.</p>
-        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+    <div class="album">
+      <div class="album-grid">
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Тетрадь ученика" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Тетрадь ученика" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Тетрадь ученика" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Тетрадь ученика" loading="lazy">
+        </button>
       </div>
-    </article>
+      <div class="album-cap">Тетрадь ученика, 1993</div>
+    </div>
 
-    <article class="doc">
-      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
-        <img
-          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
-          alt="Грамота"
-          loading="lazy">
-      </a>
-      <div class="doc-body">
-        <h3>Грамота за успехи</h3>
-        <p>Награда выпускнику за отличную учёбу — с подписью директора и печатью.</p>
-        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+    <div class="album">
+      <div class="album-grid">
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Грамота" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Грамота" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Грамота" loading="lazy">
+        </button>
+        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
+          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Грамота" loading="lazy">
+        </button>
       </div>
-    </article>
+      <div class="album-cap">Грамота за успехи в учёбе</div>
+    </div>
 
-    <article class="doc">
-      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
-        <img
-          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
-          alt="Фотография класса"
-          loading="lazy">
-      </a>
-      <div class="doc-body">
-        <h3>Выпуск 1997 года</h3>
-        <p>Класс у доски с учителем — один из самых первых групповых снимков в архиве музея.</p>
-        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
-      </div>
-    </article>
-
-    <article class="doc">
-      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
-        <img
-          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
-          alt="Дневник ученика"
-          loading="lazy">
-      </a>
-      <div class="doc-body">
-        <h3>Дневник отличника</h3>
-        <p>Расписание, домашние задания и благодарности от учителей — всё в одной тетрадке.</p>
-        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
-      </div>
-    </article>
-
-    <!-- ↑↑↑ Конец повторяющегося блока ↑↑↑ -->
+    <!-- ↑↑↑ Конец шаблона ↑↑↑ -->
 
   </div>
 </main>
+
+<!-- Лайтбокс -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
 
 <footer>
   © <span id="year"></span> Музей Лицея №84
 </footer>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
+(function () {
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var lb = document.getElementById("lb");
+  var lbImg = document.getElementById("lbImg");
+  var lbClose = document.getElementById("lbClose");
+
+  function openLightbox(src) {
+    lbImg.src = src;
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    lbImg.src = "";
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".album-photo").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openLightbox(btn.dataset.full || btn.querySelector("img").src);
+    });
+  });
+
+  lbClose.addEventListener("click", closeLightbox);
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lb.classList.contains("open")) closeLightbox();
+  });
+})();
 </script>
+</body>
+</html>
 </body>
 </html>
