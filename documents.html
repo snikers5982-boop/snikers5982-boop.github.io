@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef6ff">
+<title>Архивы и документы — Музей Лицея №84</title>
+<style>
+:root{
+  --bg:#eef6ff; --bg2:#e3effc; --card:#fff;
+  --line:rgba(20,60,120,.10); --txt:#0b1f3a; --muted:#5b7391;
+  --accent:#2b7fff; --accent2:#8cc2ff; --accent-dark:#1c5fcc; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--txt);line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+
+/* ===== Верхняя панель ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(238,246,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:.8rem;height:64px}
+.back{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem .9rem;border-radius:10px;
+  font-size:.9rem;font-weight:700;color:var(--txt);
+  background:rgba(43,127,255,.10);
+}
+.back:hover{background:rgba(43,127,255,.2)}
+
+/* ===== Заголовок страницы ===== */
+.page-head{padding:clamp(40px,7vw,70px) 0 1.5rem;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:1rem;
+}
+.eyebrow::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px rgba(43,127,255,.18);
+}
+h1{
+  font-size:clamp(1.9rem,6vw,3.2rem);
+  line-height:1.08;letter-spacing:-.03em;font-weight:900;
+  margin-bottom:.6rem;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);max-width:60ch;margin:0 auto}
+
+/* ===== Сетка документов ===== */
+.docs{
+  display:grid;
+  gap:1.2rem;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  padding:2.5rem 0 4rem;
+}
+
+/* Карточка документа */
+.doc{
+  background:linear-gradient(170deg,var(--card),var(--bg2));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  will-change:transform;
+  display:flex;
+  flex-direction:column;
+}
+.doc:hover{
+  transform:translateY(-4px);
+  border-color:rgba(43,127,255,.4);
+  box-shadow:0 20px 40px -24px rgba(43,127,255,.35);
+}
+
+/* Картинка */
+.doc-img{
+  display:block;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:#dbeafe;
+  position:relative;
+}
+.doc-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .5s ease;
+}
+.doc:hover .doc-img img{transform:scale(1.06)}
+
+/* Текст */
+.doc-body{
+  padding:1.1rem 1.15rem 1.3rem;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:.4rem;
+}
+.doc-body h3{
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+  line-height:1.3;
+  color:var(--txt);
+}
+.doc-body p{
+  font-size:.86rem;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+/* Плашка "Открыть на Pinterest" */
+.doc-open{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  margin-top:auto;
+  padding-top:.6rem;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--accent);
+  transition:gap .2s;
+}
+.doc:hover .doc-open{gap:.6rem}
+
+/* Подвал */
+footer{
+  border-top:1px solid var(--line);
+  padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));
+  color:var(--muted);font-size:.87rem;text-align:center;
+}
+
+/* Мобильная оптимизация */
+@media(max-width:520px){
+  .docs{
+    grid-template-columns:1fr;
+    gap:1rem;
+  }
+  .doc-img{aspect-ratio:16/10}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap topbar-in">
+    <a href="exhibits.html" class="back">← К экспонатам</a>
+  </div>
+</nav>
+
+<header class="wrap page-head">
+  <span class="eyebrow">Экспозиция</span>
+  <h1>Архивы <em>и документы</em></h1>
+  <p class="lead">Приказы, журналы, тетради и фотографии — свидетельства первых десятилетий жизни школы.</p>
+</header>
+
+<main class="wrap">
+  <div class="docs">
+
+    <!-- ============================================================ -->
+    <!-- ШАБЛОН КАРТОЧКИ. Копируй весь блок <article>...</article>     -->
+    <!-- и меняй три вещи:                                             -->
+    <!--   1. ссылка на картинку (в двух местах: src и href)          -->
+    <!--   2. заголовок <h3>                                          -->
+    <!--   3. описание <p>                                            -->
+    <!-- ============================================================ -->
+
+    <article class="doc">
+      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
+        <img
+          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
+          alt="Архивный документ 1991 года"
+          loading="lazy">
+      </a>
+      <div class="doc-body">
+        <h3>Приказ об открытии школы</h3>
+        <p>Первый документ в истории лицея — официальный приказ об открытии школы в 1991 году.</p>
+        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+      </div>
+    </article>
+
+    <!-- ↓↓↓ Копируй этот блок для каждой новой фотографии ↓↓↓ -->
+
+    <article class="doc">
+      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
+        <img
+          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
+          alt="Классный журнал"
+          loading="lazy">
+      </a>
+      <div class="doc-body">
+        <h3>Классный журнал 1995 года</h3>
+        <p>Оценки, замечания и подписи учителей — живая картина школьной жизни 90-х.</p>
+        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+      </div>
+    </article>
+
+    <article class="doc">
+      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
+        <img
+          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
+          alt="Тетрадь ученика"
+          loading="lazy">
+      </a>
+      <div class="doc-body">
+        <h3>Тетрадь ученика</h3>
+        <p>Аккуратный почерк, чернильные пятна и задачи по математике — прямо из 1993 года.</p>
+        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+      </div>
+    </article>
+
+    <article class="doc">
+      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
+        <img
+          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
+          alt="Грамота"
+          loading="lazy">
+      </a>
+      <div class="doc-body">
+        <h3>Грамота за успехи</h3>
+        <p>Награда выпускнику за отличную учёбу — с подписью директора и печатью.</p>
+        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+      </div>
+    </article>
+
+    <article class="doc">
+      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
+        <img
+          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
+          alt="Фотография класса"
+          loading="lazy">
+      </a>
+      <div class="doc-body">
+        <h3>Выпуск 1997 года</h3>
+        <p>Класс у доски с учителем — один из самых первых групповых снимков в архиве музея.</p>
+        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+      </div>
+    </article>
+
+    <article class="doc">
+      <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-img" target="_blank" rel="noopener">
+        <img
+          src="https://i.pinimg.com/736x/xx/xx/xx/xxxxxxxxxxxxxxxxxxxxxxxx.jpg"
+          alt="Дневник ученика"
+          loading="lazy">
+      </a>
+      <div class="doc-body">
+        <h3>Дневник отличника</h3>
+        <p>Расписание, домашние задания и благодарности от учителей — всё в одной тетрадке.</p>
+        <a href="https://www.pinterest.com/pin/XXXXXXXXX/" class="doc-open" target="_blank" rel="noopener">Открыть на Pinterest →</a>
+      </div>
+    </article>
+
+    <!-- ↑↑↑ Конец повторяющегося блока ↑↑↑ -->
+
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Музей Лицея №84
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
