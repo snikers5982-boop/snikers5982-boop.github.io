@@ -217,41 +217,104 @@ section{padding:clamp(56px,9vw,110px) 0;position:relative}
 }
 .stat-label{font-size:.8rem;color:var(--muted);margin-top:.45rem;line-height:1.35}
 
-/* ============ ЭКСПОНАТЫ ============ */
-.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{
-  background:linear-gradient(170deg,var(--card),var(--bg2));
-  border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;
+/* ============ ЭКСПОНАТЫ (одна большая кнопка) ============ */
+.exhibits-btn{
+  display:block;
+  position:relative;
+  max-width:760px;
+  margin:0 auto;
+  border-radius:24px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#dbeafe,#c7d2fe 45%,#bfdbfe 100%);
+  border:1px solid rgba(43,127,255,.35);
+  box-shadow:0 22px 50px -28px rgba(43,127,255,.55);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s;
   will-change:transform;
 }
-.card:hover{transform:translateY(-5px);border-color:rgba(43,127,255,.4);box-shadow:0 20px 40px -24px rgba(43,127,255,.35)}
-.card-visual{
-  aspect-ratio:16/10;display:grid;place-items:center;
-  font-size:clamp(2.6rem,9vw,3.6rem);position:relative;overflow:hidden;
+.exhibits-btn:hover{
+  transform:translateY(-6px) scale(1.005);
+  box-shadow:0 32px 60px -28px rgba(43,127,255,.75);
 }
-.card-visual::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(43,127,255,.08),transparent 60%);
-}
-.card-visual > span{position:relative;z-index:1;filter:drop-shadow(0 8px 20px rgba(43,127,255,.28))}
-.v1{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
-.v2{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}
-.v3{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
-.v4{background:linear-gradient(135deg,#dbeafe,#c7d2fe)}
-.v5{background:linear-gradient(135deg,#e0f7fa,#b2ebf2)}
-.v6{background:linear-gradient(135deg,#f0f4ff,#dbe4ff)}
+.exhibits-btn:active{transform:translateY(-2px) scale(.995)}
 
-/* карточка-ссылка */
-a.card{display:block;color:inherit;text-decoration:none}
-
-.card-body{padding:1.15rem 1.2rem 1.35rem}
-.card-tag{
-  display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;
+.exhibits-btn::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.7), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(140,194,255,.6), transparent 45%);
+  pointer-events:none;
 }
-.card-body h3{font-size:1.06rem;font-weight:700;letter-spacing:-.01em;margin-bottom:.4rem;color:var(--txt)}
-.card-body p{font-size:.88rem;color:var(--muted);line-height:1.55}
+.exhibits-btn-in{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:1.2rem;
+  padding:clamp(1.6rem,5vw,2.6rem);
+}
+.exhibits-emojis{
+  display:flex;
+  gap:.4rem;
+  font-size:clamp(1.8rem,7vw,2.6rem);
+  filter:drop-shadow(0 8px 20px rgba(43,127,255,.35));
+  line-height:1;
+}
+.exhibits-emojis span{
+  transition:transform .3s;
+}
+.exhibits-btn:hover .exhibits-emojis span:nth-child(1){transform:translateY(-4px) rotate(-6deg)}
+.exhibits-btn:hover .exhibits-emojis span:nth-child(2){transform:translateY(-4px) rotate(6deg)}
+.exhibits-btn:hover .exhibits-emojis span:nth-child(3){transform:translateY(-4px) rotate(-6deg)}
+.exhibits-btn:hover .exhibits-emojis span:nth-child(4){transform:translateY(-4px) rotate(6deg)}
+
+.exhibits-content{
+  flex:1 1 240px;
+  min-width:0;
+  text-align:left;
+}
+.exhibits-content h3{
+  font-size:clamp(1.3rem,4vw,1.75rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--txt);
+  line-height:1.15;
+  margin-bottom:.4rem;
+}
+.exhibits-content p{
+  color:var(--txt);
+  opacity:.8;
+  font-size:clamp(.9rem,2.6vw,1rem);
+  line-height:1.5;
+}
+.exhibits-arrow{
+  flex:0 0 auto;
+  width:clamp(46px,10vw,56px);
+  height:clamp(46px,10vw,56px);
+  border-radius:50%;
+  background:linear-gradient(145deg,var(--accent2),var(--accent));
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:1.4rem;
+  font-weight:900;
+  box-shadow:0 10px 24px -10px rgba(43,127,255,.75);
+  transition:transform .3s;
+}
+.exhibits-btn:hover .exhibits-arrow{
+  transform:translateX(4px) rotate(-8deg);
+}
+
+@media(max-width:520px){
+  .exhibits-btn-in{
+    flex-direction:column;
+    align-items:flex-start;
+    text-align:left;
+  }
+  .exhibits-arrow{
+    align-self:flex-end;
+  }
+}
 
 /* ============ ИСТОРИЯ ============ */
 .tl{position:relative;display:grid;gap:26px;margin-top:2.4rem}
@@ -435,7 +498,7 @@ footer{
     <h1>Музей<br><span>Лицея №84</span></h1>
     <p>Живая история школы: экспонаты, архивные фотографии, награды и судьбы выпускников — в одном месте.</p>
     <div class="hero-actions">
-      <a href="#exhibits" class="btn btn-primary">Смотреть экспонаты →</a>
+      <a href="exhibits.html" class="btn btn-primary">Смотреть экспонаты →</a>
       <a href="#visit" class="btn btn-ghost">Записаться на экскурсию</a>
     </div>
   </div>
@@ -472,53 +535,30 @@ footer{
   </div>
 </section>
 
-<!-- ================= ЭКСПОНАТЫ (4 карточки-ссылки) ================= -->
+<!-- ================= ЭКСПОНАТЫ (одна большая кнопка) ================= -->
 <section id="exhibits">
   <div class="wrap">
-    <div class="reveal">
+    <div class="reveal" style="text-align:center;margin-bottom:2.2rem">
       <span class="eyebrow">Экспозиция</span>
       <h2 class="h2">Главные <em>экспонаты</em></h2>
-      <p class="lead" style="margin-bottom:2.2rem">Как жил лицей — и как живёт</p>
+      <p class="lead" style="margin:0 auto">Как жил лицей — и как живёт</p>
     </div>
-    <div class="cards">
 
-      <a href="teachers.html" class="card reveal">
-        <div class="card-visual v1"><span>👩‍🏫</span></div>
-        <div class="card-body">
-          <span class="card-tag">Преподаватели</span>
-          <h3>Учителя, не дающие лицею опуститься в рейтинге📈</h3>
-          <p>Те, кто дал перспективное будущее ученикам и продолжает это делать по сей день.</p>
+    <a href="exhibits.html" class="exhibits-btn reveal" aria-label="Перейти к экспозиции">
+      <div class="exhibits-btn-in">
+        <div class="exhibits-emojis" aria-hidden="true">
+          <span>👩‍🏫</span>
+          <span>📜</span>
+          <span>🏆</span>
+          <span>🧑‍🎓</span>
         </div>
-      </a>
-
-      <a href="documents.html" class="card reveal">
-        <div class="card-visual v2"><span>📜</span></div>
-        <div class="card-body">
-          <span class="card-tag">Документы</span>
-          <h3>Архив первых лет</h3>
-          <p>Приказы, журналы и тетради учеников — свидетельства первых десятилетий работы школы.</p>
+        <div class="exhibits-content">
+          <h3>Преподаватели, документы, награды и выпускники</h3>
+          <p>Четыре раздела экспозиции — люди, архивы, кубки и фотографии. Открыть полностью.</p>
         </div>
-      </a>
-
-      <a href="awards.html" class="card reveal">
-        <div class="card-visual v3"><span>🏆</span></div>
-        <div class="card-body">
-          <span class="card-tag">Достижения</span>
-          <h3>Кубки и награды</h3>
-          <p>Спортивные и олимпиадные трофеи лицеистов разных лет — от грамот до переходящих кубков.</p>
-        </div>
-      </a>
-
-      <a href="graduates.html" class="card reveal">
-        <div class="card-visual v4"><span>🧑‍🎓</span></div>
-        <div class="card-body">
-          <span class="card-tag">Фотоархив</span>
-          <h3>Выпускники прошлых лет</h3>
-          <p>Сотни групповых снимков и портретов выдающихся учеников. Можно найти себя, родителей или даже бабушку с дедушкой.</p>
-        </div>
-      </a>
-
-    </div>
+        <div class="exhibits-arrow" aria-hidden="true">→</div>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -611,7 +651,7 @@ footer{
     <div>© <span id="year">2025</span> Музей Лицея №84</div>
     <div class="foot-links">
       <a href="#about">О музее</a>
-      <a href="#exhibits">Экспонаты</a>
+      <a href="exhibits.html">Экспонаты</a>
       <a href="#gallery">Галерея</a>
       <a href="#visit">Контакты</a>
     </div>
