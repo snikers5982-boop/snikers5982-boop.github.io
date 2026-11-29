@@ -58,21 +58,23 @@ h1{
 h1 em{font-style:normal;color:var(--accent)}
 .lead{color:var(--muted);max-width:60ch;margin:0 auto}
 
-/* Сетка карточек-альбомов */
+/* Сетка карточек */
 .albums{
   display:grid;
   gap:1.2rem;
-  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
   padding:2rem 0 4rem;
 }
 
-/* Карточка-альбом */
+/* Карточка */
 .album{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--radius);
   overflow:hidden;
   transition:transform .25s,border-color .25s,box-shadow .25s;
+  display:flex;
+  flex-direction:column;
 }
 .album:hover{
   transform:translateY(-3px);
@@ -80,40 +82,40 @@ h1 em{font-style:normal;color:var(--accent)}
   box-shadow:0 16px 32px -20px rgba(43,127,255,.35);
 }
 
-/* Сетка 2×2 внутри карточки */
-.album-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:2px;
-  background:var(--bg2);
-}
-
-/* Каждое фото внутри */
+/* Одно фото */
 .album-photo{
   position:relative;
-  aspect-ratio:1;
+  width:100%;
+  aspect-ratio:4/3;
   overflow:hidden;
   background:#dbeafe;
-  cursor:zoom-in;
   display:block;
   padding:0;
-  width:100%;
 }
 .album-photo img{
   width:100%;height:100%;
   object-fit:cover;
   transition:transform .4s ease;
+  cursor: zoom-in;
 }
-.album-photo:hover img{transform:scale(1.08)}
-.album-photo::after{
-  content:"";
-  position:absolute;inset:0;
-  background:rgba(43,127,255,0);
-  transition:background .2s;
-}
-.album-photo:hover::after{background:rgba(43,127,255,.12)}
+.album:hover .album-photo img{transform:scale(1.04)}
 
-/* Подпись под альбомом */
+/* Заглушка "?" */
+.album-photo.placeholder{
+  background:repeating-linear-gradient(
+    45deg,#dbeafe,#dbeafe 12px,#c7d2fe 12px,#c7d2fe 24px
+  );
+  cursor:default;
+}
+.album-photo.placeholder span{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  font-size:3rem;font-weight:900;
+  color:rgba(43,127,255,.55);
+  text-shadow:0 2px 8px rgba(255,255,255,.7);
+}
+
+/* Подпись */
 .album-cap{
   padding:.85rem 1rem 1rem;
   font-size:.9rem;
@@ -154,16 +156,9 @@ footer{
   color:var(--muted);font-size:.87rem;text-align:center;
 }
 
-/* Мобильная оптимизация */
 @media(max-width:520px){
-  .albums{
-    grid-template-columns:1fr;
-    gap:1rem;
-  }
-  .album-cap{
-    font-size:.85rem;
-    padding:.75rem .85rem .85rem;
-  }
+  .albums{grid-template-columns:1fr;gap:1rem;}
+  .album-cap{font-size:.85rem;padding:.75rem .85rem .85rem;}
 }
 </style>
 </head>
@@ -184,89 +179,30 @@ footer{
 <main class="wrap">
   <div class="albums">
 
-    <!-- ============================================================ -->
-    <!-- ШАБЛОН АЛЬБОМА (4 фото + подпись).                           -->
-    <!-- Копируй весь <div class="album">...</div> и меняй:            -->
-    <!--   1. четыре src="" — ссылки на фото с Pinterest              -->
-    <!--   2. один alt="" — общий для доступности (можно один на всё) -->
-    <!--   3. подпись в .album-cap — текст под фото                   -->
-    <!-- ============================================================ -->
-
+    <!-- КАРТОЧКА 1: ПОХОД (ФОТО КАК ФАЙЛ) -->
     <div class="album">
-      <div class="album-grid">
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Поход, март 1992" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Поход, март 1992" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Поход, март 1992" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Поход, март 1992" loading="lazy">
-        </button>
+      <div class="album-photo">
+        <!-- Ссылка на файл pohod.jpg, который ты загрузил в репозиторий -->
+        <img src="pohod.jpg" alt="Поход на Поднебесные Зубья" class="lightbox-trigger">
       </div>
-      <div class="album-cap">Поход, март 1992 — Зубья</div>
+      <div class="album-cap">Поход на Поднебесные Зубья</div>
     </div>
 
-    <!-- ↓↓↓ Копируй блок выше для нового альбома ↓↓↓ -->
-
+    <!-- ЗАГЛУШКИ -->
     <div class="album">
-      <div class="album-grid">
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Классный журнал" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Классный журнал" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Классный журнал" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Классный журнал" loading="lazy">
-        </button>
-      </div>
-      <div class="album-cap">Классный журнал, 1995</div>
+      <div class="album-photo placeholder"><span>?</span></div>
+      <div class="album-cap">Скоро здесь появятся фотографии</div>
     </div>
 
     <div class="album">
-      <div class="album-grid">
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Тетрадь ученика" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Тетрадь ученика" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Тетрадь ученика" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Тетрадь ученика" loading="lazy">
-        </button>
-      </div>
-      <div class="album-cap">Тетрадь ученика, 1993</div>
+      <div class="album-photo placeholder"><span>?</span></div>
+      <div class="album-cap">Скоро здесь появятся фотографии</div>
     </div>
 
     <div class="album">
-      <div class="album-grid">
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/AAAAAAAAAAAA.jpg" alt="Грамота" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/BBBBBBBBBBBB.jpg" alt="Грамота" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/CCCCCCCCCCCC.jpg" alt="Грамота" loading="lazy">
-        </button>
-        <button class="album-photo" data-full="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg">
-          <img src="https://i.pinimg.com/736x/xx/xx/xx/DDDDDDDDDDDD.jpg" alt="Грамота" loading="lazy">
-        </button>
-      </div>
-      <div class="album-cap">Грамота за успехи в учёбе</div>
+      <div class="album-photo placeholder"><span>?</span></div>
+      <div class="album-cap">Скоро здесь появятся фотографии</div>
     </div>
-
-    <!-- ↑↑↑ Конец шаблона ↑↑↑ -->
 
   </div>
 </main>
@@ -286,6 +222,7 @@ footer{
   "use strict";
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // Лайтбокс
   var lb = document.getElementById("lb");
   var lbImg = document.getElementById("lbImg");
   var lbClose = document.getElementById("lbClose");
@@ -301,9 +238,10 @@ footer{
     document.body.style.overflow = "";
   }
 
-  document.querySelectorAll(".album-photo").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      openLightbox(btn.dataset.full || btn.querySelector("img").src);
+  // Находим все фото с классом lightbox-trigger и вешаем на них клик
+  document.querySelectorAll(".lightbox-trigger").forEach(function (img) {
+    img.addEventListener("click", function () {
+      openLightbox(img.src);
     });
   });
 
@@ -316,7 +254,5 @@ footer{
   });
 })();
 </script>
-</body>
-</html>
 </body>
 </html>
