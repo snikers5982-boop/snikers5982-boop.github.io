@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef6ff">
+<title>Экспонаты — Музей Лицея №84</title>
+<style>
+:root{
+  --bg:#eef6ff; --bg2:#e3effc; --card:#fff;
+  --line:rgba(20,60,120,.10); --txt:#0b1f3a; --muted:#5b7391;
+  --accent:#2b7fff; --accent2:#8cc2ff; --accent-dark:#1c5fcc; --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);color:var(--txt);line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+
+/* Верхняя панель */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(238,246,255,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex;align-items:center;gap:.8rem;height:64px}
+.back{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem .9rem;border-radius:10px;
+  font-size:.9rem;font-weight:700;color:var(--txt);
+  background:rgba(43,127,255,.10);
+}
+.back:hover{background:rgba(43,127,255,.2)}
+
+/* Заголовок */
+.page-head{padding:clamp(40px,7vw,70px) 0 1.5rem;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:1rem;
+}
+.eyebrow::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px rgba(43,127,255,.18);
+}
+h1{
+  font-size:clamp(1.9rem,6vw,3.2rem);
+  line-height:1.08;letter-spacing:-.03em;font-weight:900;
+  margin-bottom:.6rem;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);max-width:60ch;margin:0 auto}
+
+/* Сетка кнопок */
+.buttons{
+  display:grid;gap:1rem;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  padding:2.5rem 0 4rem;
+}
+
+/* Кнопка */
+.ex-btn{
+  position:relative;
+  display:flex;align-items:center;gap:1rem;
+  padding:1.5rem 1.4rem;
+  border-radius:var(--radius);
+  border:1px solid rgba(43,127,255,.25);
+  background:linear-gradient(135deg,#dbeafe,#c7d2fe 50%,#bfdbfe);
+  box-shadow:0 16px 40px -26px rgba(43,127,255,.55);
+  overflow:hidden;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .3s;
+  will-change:transform;
+}
+.ex-btn::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255,255,255,.7), transparent 42%),
+    radial-gradient(circle at 85% 85%, rgba(140,194,255,.55), transparent 48%);
+  pointer-events:none;
+}
+.ex-btn:hover{
+  transform:translateY(-5px);
+  border-color:rgba(43,127,255,.55);
+  box-shadow:0 26px 50px -26px rgba(43,127,255,.75);
+}
+.ex-btn:active{transform:translateY(-1px) scale(.995)}
+
+.ex-icon{
+  position:relative;
+  flex:0 0 auto;
+  width:64px;height:64px;
+  border-radius:18px;
+  display:grid;place-items:center;
+  font-size:2rem;line-height:1;
+  background:rgba(255,255,255,.7);
+  box-shadow:0 6px 16px -8px rgba(43,127,255,.5);
+  transition:transform .3s;
+}
+.ex-btn:hover .ex-icon{transform:rotate(-6deg) scale(1.05)}
+
+.ex-text{
+  position:relative;
+  flex:1 1 auto;min-width:0;
+  text-align:left;
+}
+.ex-text h2{
+  font-size:1.1rem;font-weight:800;letter-spacing:-.02em;
+  color:var(--txt);line-height:1.2;margin-bottom:.3rem;
+}
+.ex-text p{
+  font-size:.85rem;color:var(--txt);opacity:.78;line-height:1.45;
+}
+
+.ex-arrow{
+  position:relative;
+  flex:0 0 auto;
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(145deg,var(--accent2),var(--accent));
+  color:#fff;
+  display:grid;place-items:center;
+  font-weight:900;font-size:1.1rem;
+  box-shadow:0 8px 20px -8px rgba(43,127,255,.75);
+  transition:transform .3s;
+}
+.ex-btn:hover .ex-arrow{transform:translateX(4px) rotate(-8deg)}
+
+@media(max-width:520px){
+  .ex-btn{padding:1.2rem 1rem;gap:.8rem}
+  .ex-icon{width:52px;height:52px;font-size:1.6rem;border-radius:14px}
+  .ex-text h2{font-size:1rem}
+  .ex-text p{font-size:.8rem}
+  .ex-arrow{width:34px;height:34px;font-size:1rem}
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));
+  color:var(--muted);font-size:.87rem;text-align:center;
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap topbar-in">
+    <a href="index.html" class="back">← На главную</a>
+  </div>
+</nav>
+
+<header class="wrap page-head">
+  <span class="eyebrow">Экспозиция</span>
+  <h1>Главные <em>экспонаты</em></h1>
+  <p class="lead">Четыре раздела музея — выберите, что интересно.</p>
+</header>
+
+<main class="wrap">
+  <div class="buttons">
+
+    <a href="teachers.html" class="ex-btn">
+      <div class="ex-icon">👩‍🏫</div>
+      <div class="ex-text">
+        <h2>Преподаватели</h2>
+        <p>Те, кто дал лицею жизнь — и не даёт ей угаснуть</p>
+      </div>
+      <div class="ex-arrow">→</div>
+    </a>
+
+    <a href="documents.html" class="ex-btn">
+      <div class="ex-icon">📜</div>
+      <div class="ex-text">
+        <h2>Документы</h2>
+        <p>Архив первых лет: приказы, журналы, тетради</p>
+      </div>
+      <div class="ex-arrow">→</div>
+    </a>
+
+    <a href="awards.html" class="ex-btn">
+      <div class="ex-icon">🏆</div>
+      <div class="ex-text">
+        <h2>Кубки и награды</h2>
+        <p>Спортивные и олимпиадные трофеи лицеистов</p>
+      </div>
+      <div class="ex-arrow">→</div>
+    </a>
+
+    <a href="graduates.html" class="ex-btn">
+      <div class="ex-icon">🧑‍🎓</div>
+      <div class="ex-text">
+        <h2>Выпускники</h2>
+        <p>Фотоархив: сотни лиц, выпусков, историй</p>
+      </div>
+      <div class="ex-arrow">→</div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Музей Лицея №84
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
