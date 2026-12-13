@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef6ff">
+<title>Выпускники — Музей Лицея №84</title>
+<style>
+:root{
+  --bg:#eef6ff; --bg2:#e3effc; --card:#fff;
+  --line:rgba(20,60,120,.10); --txt:#0b1f3a; --muted:#5b7391;
+  --accent:#2b7fff; --accent2:#8cc2ff; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(238,246,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.topbar-in{display:flex;align-items:center;gap:.8rem;height:64px}
+.back{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:10px;font-size:.9rem;font-weight:700;color:var(--txt);background:rgba(43,127,255,.10);}
+.back:hover{background:rgba(43,127,255,.2)}
+
+.page-head{padding:clamp(40px,7vw,70px) 0 1.5rem;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(43,127,255,.18);}
+h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.08;letter-spacing:-.03em;font-weight:900;margin-bottom:.6rem;}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);max-width:60ch;margin:0 auto}
+
+.albums{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));padding:2rem 0 4rem;}
+.album{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;}
+.album:hover{transform:translateY(-3px);border-color:rgba(43,127,255,.4);box-shadow:0 16px 32px -20px rgba(43,127,255,.35);}
+
+.album-photo{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#dbeafe;display:block;padding:0;}
+.album-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;cursor:zoom-in;}
+.album:hover .album-photo img{transform:scale(1.04)}
+
+.album-photo.placeholder{background:repeating-linear-gradient(45deg,#dbeafe,#dbeafe 12px,#c7d2fe 12px,#c7d2fe 24px);cursor:default;}
+.album-photo.placeholder span{position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;font-weight:900;color:rgba(43,127,255,.55);text-shadow:0 2px 8px rgba(255,255,255,.7);}
+
+.album-cap{padding:.85rem 1rem 1rem;font-size:.9rem;line-height:1.45;color:var(--txt);font-weight:600;letter-spacing:-.005em;border-top:1px solid var(--line);}
+
+.lb{position:fixed;inset:0;z-index:200;display:none;background:rgba(8,15,30,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);place-items:center;padding:1.5rem;}
+.lb.open{display:grid;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb img{max-width:100%;max-height:85vh;border-radius:12px;box-shadow:0 20px 60px -20px rgba(0,0,0,.7);}
+.lb-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;display:grid;place-items:center;font-size:1.6rem;line-height:1;transition:background .2s,transform .2s;}
+.lb-close:hover{background:rgba(255,255,255,.3);transform:rotate(90deg)}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));color:var(--muted);font-size:.87rem;text-align:center;}
+
+@media(max-width:520px){.albums{grid-template-columns:1fr;gap:1rem;}.album-cap{font-size:.85rem;padding:.75rem .85rem .85rem;}}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap topbar-in">
+    <a href="exhibits.html" class="back">← К экспонатам</a>
+  </div>
+</nav>
+
+<header class="wrap page-head">
+  <span class="eyebrow">Экспозиция</span>
+  <h1>Судьбы <em>выпускников</em></h1>
+  <p class="lead">Сотни групповых снимков и портретов выдающихся учеников. Можно найти себя, родителей или даже бабушку с дедушкой.</p>
+</header>
+
+<main class="wrap">
+  <div class="albums">
+
+    <!-- КАРТОЧКА 1: ФОТО -->
+    <div class="album">
+      <div class="album-photo">
+        <!-- Загрузи фото в репозиторий под именем graduate1.jpg -->
+        <img src="graduate1.jpg" alt="Выпуск 1997 года" class="lightbox-trigger">
+      </div>
+      <div class="album-cap">Выпуск 1997 года</div>
+    </div>
+
+    <!-- ЗАГЛУШКИ -->
+    <div class="album">
+      <div class="album-photo placeholder"><span>?</span></div>
+      <div class="album-cap">Скоро здесь появится фото</div>
+    </div>
+    <div class="album">
+      <div class="album-photo placeholder"><span>?</span></div>
+      <div class="album-cap">Скоро здесь появится фото</div>
+    </div>
+    <div class="album">
+      <div class="album-photo placeholder"><span>?</span></div>
+      <div class="album-cap">Скоро здесь появится фото</div>
+    </div>
+
+  </div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<footer>© <span id="year"></span> Музей Лицея №84</footer>
+
+<script>
+(function () {
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbClose = document.getElementById("lbClose");
+  function openLightbox(src) { lbImg.src = src; lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeLightbox() { lb.classList.remove("open"); lbImg.src = ""; document.body.style.overflow = ""; }
+  document.querySelectorAll(".lightbox-trigger").forEach(function (img) { img.addEventListener("click", function () { openLightbox(img.src); }); });
+  lbClose.addEventListener("click", closeLightbox);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) closeLightbox(); });
+})();
+</script>
+</body>
+</html>
